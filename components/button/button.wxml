@@ -1,0 +1,10 @@
+<!-- components/button/button.wxml -->
+<button 
+  class="action-btn {{disabled ? 'disabled' : ''}}" 
+  bindtap="handleTap"
+  disabled="{{disabled}}"
+  style="--btn-color: {{color}}"
+>
+  <slot></slot>
+  {{text}}
+</button>

@@ -1,0 +1,34 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 恐龙组件 -->
+  <dinosaur 
+    action="{{dinosaurAction}}" 
+    size="medium"
+    bind:tap="_handleDinosaurTap"
+    bind:animationend="_onDinosaurAnimationEnd"
+  />
+
+  <!-- 底部文案 -->
+  <view class="copy-area">
+    <text class="copy-text">{{currentCopy}}</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="button-area">
+    <action-btn 
+      text="再来一次" 
+      disabled="{{buttonDisabled}}"
+      bind:tap="_handleRetryTap"
+    />
+  </view>
+
+  <!-- 分享按钮 -->
+  <view class="share-area">
+    <button 
+      class="share-btn" 
+      open-type="share"
+    >
+      分享给朋友
+    </button>
+  </view>
+</view>

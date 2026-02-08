@@ -1,0 +1,229 @@
+/* components/dinosaur/dinosaur.wxss */
+
+/* 基础尺寸 */
+.dinosaur {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.dinosaur.small {
+  width: 150rpx;
+  height: 150rpx;
+}
+
+.dinosaur.medium {
+  width: 400rpx;
+  height: 400rpx;
+}
+
+.dinosaur.large {
+  width: 500rpx;
+  height: 500rpx;
+}
+
+/* 恐龙身体 */
+.dino-body {
+  position: relative;
+  width: 60%;
+  height: 60%;
+}
+
+/* 头部 */
+.dino-head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 40%;
+  background: #4CAF50;
+  border-radius: 50% 50% 30% 30%;
+}
+
+/* 眼睛 */
+.dino-eye {
+  position: absolute;
+  top: 30%;
+  width: 20%;
+  height: 25%;
+  background: white;
+  border-radius: 50%;
+}
+
+.dino-eye:first-child {
+  left: 20%;
+}
+
+.dino-eye:last-child {
+  right: 20%;
+}
+
+/* 眼睛动画 */
+.eye-moving {
+  animation: eyeMove 2s infinite;
+}
+
+.eye-moving-delayed {
+  animation: eyeMove 2s infinite 0.5s;
+}
+
+@keyframes eyeMove {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(3px); }
+  50% { transform: translateX(0); }
+  75% { transform: translateX(-3px); }
+}
+
+/* 身体 */
+.dino-body-main {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 45%;
+  background: #4CAF50;
+  border-radius: 40%;
+}
+
+/* 腿 */
+.dino-legs {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 20%;
+  background: #388E3C;
+  border-radius: 0 0 30% 30%;
+}
+
+/* ==================== 动画状态 ==================== */
+
+/* 发呆状态 - 轻微晃动 */
+.dino-stare .dino-body {
+  animation: breathe 3s infinite ease-in-out;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* 爆炸状态 - 震动 + 爆炸效果 */
+.dino-explode {
+  animation: shake 0.5s ease-in-out;
+}
+
+.dino-explode .dino-body {
+  animation: explodeBody 0.8s ease-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes explodeBody {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.3) rotate(10deg); opacity: 0.8; }
+  100% { transform: scale(0.1) rotate(-10deg); opacity: 0; }
+}
+
+/* PPT掉落 - 倾斜倒下 */
+.dino-fall {
+  animation: fallDown 1.5s ease-in;
+}
+
+@keyframes fallDown {
+  0% { transform: rotate(0deg); }
+  30% { transform: rotate(15deg); }
+  60% { transform: rotate(-10deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.dino-fall .dino-body {
+  animation: bodyFall 1.5s ease-in;
+}
+
+@keyframes bodyFall {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(20px) rotate(20deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* 装乖状态 - 变小 + 坐直 */
+.dino-behave {
+  animation: behave 1s ease-out;
+}
+
+.dino-behave .dino-body {
+  transform: scale(0.7) translateY(10px);
+}
+
+@keyframes behave {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.8); }
+  100% { transform: scale(0.7); }
+}
+
+/* 钻桌底 - 缩小 + 下移 */
+.dino-hide {
+  animation: hideMove 1s ease-in-out;
+}
+
+.dino-hide .dino-body {
+  animation: bodyHide 1s ease-in-out;
+}
+
+@keyframes hideMove {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(50px); }
+  100% { transform: translateY(50px) scale(0.5); }
+}
+
+@keyframes bodyHide {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 0.3; }
+}
+
+/* ==================== 爆炸粒子效果 ==================== */
+.explosion-effect {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  pointer-events: none;
+}
+
+.explosion-particle {
+  position: absolute;
+  width: 20rpx;
+  height: 20rpx;
+  background: #FF6B6B;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.p1 { top: 30%; left: 40%; animation: particleFly 0.8s ease-out 0s; }
+.p2 { top: 40%; left: 60%; animation: particleFly 0.8s ease-out 0.1s; }
+.p3 { top: 50%; left: 30%; animation: particleFly 0.8s ease-out 0.2s; }
+.p4 { top: 60%; left: 50%; animation: particleFly 0.8s ease-out 0.15s; }
+.p5 { top: 35%; left: 70%; animation: particleFly 0.8s ease-out 0.25s; }
+
+@keyframes particleFly {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx, 50px), var(--ty, -50px)) scale(0); opacity: 0; }
+}
+
+.p1 { --tx: -60px; --ty: -80px; }
+.p2 { --tx: 80px; --ty: -60px; }
+.p3 { --tx: -40px; --ty: 60px; }
+.p4 { --tx: 60px; --ty: 80px; }
+.p5 { --tx: 100px; --ty: -40px; }

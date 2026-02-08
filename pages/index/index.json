@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "dinosaur": "/components/dinosaur/dinosaur",
+    "action-btn": "/components/button/button"
+  },
+  "navigationStyle": "custom"
+}

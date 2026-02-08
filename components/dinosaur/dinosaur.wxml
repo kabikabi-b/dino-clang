@@ -1,0 +1,24 @@
+<!-- components/dinosaur/dinosaur.wxml -->
+<view 
+  class="dinosaur {{size}} {{animationClass}}" 
+  bindtap="handleTap"
+>
+  <!-- 恐龙SVG图标（内联SVG实现不同状态） -->
+  <view class="dino-body">
+    <view class="dino-head">
+      <view class="dino-eye {{action === 'stare' ? 'eye-moving' : ''}}"></view>
+      <view class="dino-eye {{action === 'stare' ? 'eye-moving-delayed' : ''}}"></view>
+    </view>
+    <view class="dino-body-main"></view>
+    <view class="dino-legs"></view>
+  </view>
+</view>
+
+<!-- 爆炸效果（explode状态显示） -->
+<view wx:if="{{action === 'explode'}}" class="explosion-effect">
+  <view class="explosion-particle p1"></view>
+  <view class="explosion-particle p2"></view>
+  <view class="explosion-particle p3"></view>
+  <view class="explosion-particle p4"></view>
+  <view class="explosion-particle p5"></view>
+</view>

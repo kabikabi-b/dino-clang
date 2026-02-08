@@ -1,0 +1,25 @@
+/* components/button/button.wxss */
+
+.action-btn {
+  background-color: var(--btn-color, #FF6B6B);
+  color: white;
+  border: none;
+  border-radius: 60rpx;
+  padding: 24rpx 60rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8rpx 20rpx rgba(255, 107, 107, 0.3);
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 4rpx 10rpx rgba(255, 107, 107, 0.2);
+}
+
+.action-btn.disabled {
+  background-color: #666666;
+  box-shadow: none;
+  cursor: not-allowed;
+}
